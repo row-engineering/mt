@@ -1,0 +1,57 @@
+/**
+ * All of the CSS for your public-facing functionality should be
+ * included in this file.
+ */
+
+/* stylelint-disable declaration-no-important */
+
+.mt_disclaimer {
+	border: 1px solid var(--bright);
+	border-radius: 10px;
+	padding: 12px;
+	font-size: 12px;
+	margin: 28px 0 0 0;
+	font-family: Arial, sans-serif;
+}
+
+.mt_disclaimer p {
+	font-size: 14px;
+	font-family: Arial, sans-serif;
+	padding: 0;
+}
+
+#mt_disclaimer_before {
+	margin: 0 auto 24px auto;
+	border: 1px solid #ccc;
+}
+
+#mt_disclaimer_before p {
+	margin: 0;
+}
+
+/*
+	Google Logo attribution
+	Adjacent to content, below article
+	https://cloud.google.com/translate/attribution
+*/
+#content article>.post-footer {
+	margin-top: 2rem !important;
+}
+
+#mt_attribution {
+	margin: 0 0 1.6em 0;
+}
+
+#mt_attribution img {
+	max-width: 200px;
+}
+
+/*# sourceMappingURL=data:application/json;charset=utf8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImFydGljbGUvdHJhbnNsYXRpb24uc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtBQUVBO0VBQ0M7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0M7RUFDQTtFQUNBOzs7QUFJRjtFQUNDOztBQUNBO0VBQ0M7OztBQUlGO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFLQTtFQUNDOzs7QUFHRDtFQUNDOztBQUNBO0VBQ0MiLCJmaWxlIjoiYXJ0aWNsZS90cmFuc2xhdGlvbi5jc3MiLCJzb3VyY2VzQ29udGVudCI6WyIvKiBzdHlsZWxpbnQtZGlzYWJsZSBkZWNsYXJhdGlvbi1uby1pbXBvcnRhbnQgKi9cblxuLm10X2Rpc2NsYWltZXIge1xuXHRib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1icmlnaHQpOyBcblx0Ym9yZGVyLXJhZGl1czogMTBweDsgXG5cdHBhZGRpbmc6IDEycHg7IFxuXHRmb250LXNpemU6IDEycHg7IFxuXHRtYXJnaW46IDI4cHggMCAwIDA7IFxuXHRmb250LWZhbWlseTpBcmlhbCwgc2Fucy1zZXJpZjtcblxuXHRwIHtcblx0XHRmb250LXNpemU6IDE0cHg7XG5cdFx0Zm9udC1mYW1pbHk6IEFyaWFsLCBzYW5zLXNlcmlmO1xuXHRcdHBhZGRpbmc6IDA7XG5cdH1cbn1cblxuI210X2Rpc2NsYWltZXJfYmVmb3JlIHtcblx0bWFyZ2luOiAwIGF1dG8gMjRweCBhdXRvO1xuXHRwIHtcblx0XHRtYXJnaW46IDA7XG5cdH1cbn1cblxuLypcblx0R29vZ2xlIExvZ28gYXR0cmlidXRpb25cblx0QWRqYWNlbnQgdG8gY29udGVudCwgYmVsb3cgYXJ0aWNsZVxuXHRodHRwczovL2Nsb3VkLmdvb2dsZS5jb20vdHJhbnNsYXRlL2F0dHJpYnV0aW9uXG4qL1xuI2NvbnRlbnQgYXJ0aWNsZSA+IC5wb3N0LWZvb3RlciB7XG5cdG1hcmdpbi10b3A6IDJyZW0gIWltcG9ydGFudDtcbn1cblxuI210X2F0dHJpYnV0aW9uIHtcblx0bWFyZ2luOiAwIDAgMS42ZW0gMDtcblx0aW1nIHtcblx0XHRtYXgtd2lkdGg6IDIwMHB4O1xuXHR9XG59Il19 */
+
+.mt_disclaimer img {
+	display: block;
+	height: auto;
+	width: 100%;
+	max-width: 130px;
+	margin-top: 10px;
+}
