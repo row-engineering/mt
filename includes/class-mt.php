@@ -180,7 +180,6 @@ class Mt {
 
         /* 
 			If plugin is enabled, and more than 1 language chosen, then run else skip 
-			
 		*/
 
 		$mt_service_status = get_option( 'mt_service_status' );
@@ -190,14 +189,11 @@ class Mt {
 			$mt_enabled_languages = get_option( 'mt_enabled_languages' );
 
 			if (!empty($mt_enabled_languages)) {
-
-				$this->loader->add_action( 'init',               $plugin_public, 'add_translation_endpoints' );
+				$this->loader->add_action( 'init',               $plugin_public, 'add_translation_endpoints', 1 );
 				$this->loader->add_action( 'template_redirect',  $plugin_public, 'prep_for_translation' );
 				$this->loader->add_filter( 'row_js_var',         $plugin_public, 'update_global_js_var' , 20, 1 );
-
 				$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
 				$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
-
 			}
 		}
 	}
