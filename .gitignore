@@ -23,9 +23,6 @@ wp-config.php
 # Example themes
 /wp-content/themes/twenty*/
 
-# Example plugin
-/wp-content/plugins/hello.php
-
 # Uploads
 /wp-content/uploads/
 
@@ -35,14 +32,23 @@ wp-config.php
 # htaccess
 /.htaccess
 
-# All plugins
-#
-# Note: If you wish to whitelist plugins,
-# uncomment the next line
-#/wp-content/plugins
+# MacOS
+*.DS_Store
+*.DS_Store?
+*.dmg
+.AppleDouble
+.LSOverride
+Thumbs.db
 
-# All themes
-#
-# Note: If you wish to whitelist themes,
-# uncomment the next line
-#/wp-content/themes
+# Dropbox
+.dropbox
+.dropbox.attr
+.dropbox.cache
+
+# Logs and DB
+*.log
+*.sqlite
+
+# Etc.
+.vscode/
+.idea/
