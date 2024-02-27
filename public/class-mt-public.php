@@ -134,6 +134,7 @@ class Mt_Public {
 		 * The Mt_Loader will then create the relationship
 		 * between the defined hooks and the functions defined in this
 		 * class.
+		 * 
 		 */
 
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/mt-public.js', array( 'jquery' ), $this->version, false );
@@ -153,7 +154,7 @@ class Mt_Public {
 		foreach(MT_LANGUAGES as $lang) {
 			add_rewrite_endpoint( $lang['code'], EP_PERMALINK );
 		}
-	}
+	} 
 
 	/**
 	 * Modify JS global available in window
@@ -239,37 +240,35 @@ class Mt_Public {
 		return $jsvar;
 	}
 
-
-
 	/*
 		Generate all translation text ahead of being needed later in the Post
 	*/
 	public function prep_for_translation( ) {
 
-		$should_redirect = false;
-
-		// Don't run if we have not chosen a vendor or an API key
-		$should_redirect = (empty($this->api_key) || empty($this->api_key)) ? true : false;
-
-		global $post;
-		if (!isset($post)) {
-			$should_redirect = true;
+		if (is_home() || is_front_page()) {
 			return;
 		}
 
-		$this->post_date = $post->post_date;
+		// Don't run if we have not chosen a vendor or an API key
+		// $should_redirect = (empty($this->api_key) || empty($this->api_key)) ? true : false;
+		// if ($should_redirect) {
+		// 	return;
+		// }
+
+		global $post;
+
+		if (!isset($post)) {
+			return;
+		}
 
 		if ($post->ID === get_the_ID()) {
 
 			global $wp_query;
+			$this->post_date = $post->post_date;
+
 			foreach(MT_LANGUAGES as $language) {
 
 				if (isset( $wp_query->query_vars[ $language['code'] ] )) {
-
-					if ($should_redirect) {
-						wp_redirect( get_permalink() ); // Redirect to original post
-						exit;
-					}
 
 					$is_allowed = $this->is_allowed( $post, $language );
 					if ($is_allowed) {
@@ -344,6 +343,12 @@ class Mt_Public {
 				$classes .= ' notranslate';
 			}
 		}
+
+		$classes = trim($classes);
+
+		/*	Allow Hook */
+		$classes = apply_filters( 'modify_html_class', $classes );
+
 		return trim($classes);
 	}
 
@@ -360,7 +365,53 @@ class Mt_Public {
 			print "\n<link rel=\"alternate machine-translated-from\" hreflang=\"en\" href=\"{$this->post_url}\" />";
 			print "\n<meta name=\"google\" content=\"notranslate\" />\n";
 		}
-		print "\n<meta name=\"test\" content=\"hello\" />\n";
+	}
+
+
+	/*
+		Update the Schema.org inline JSON within the page
+
+		https://schema.org/translationOfWork
+		https://validator.schema.org/
+	*/
+	public function update_schema_org( $schema ) {
+
+		if ($this->post_id === get_the_ID()) {
+			if ($this->language !== false) {
+
+				$l = count($schema["@graph"]);
+				for ($i=0; $i<$l; $i++){
+					$graph = $schema["@graph"][$i];
+
+					if ( $graph["@type"] === 'NewsArticle') {
+
+						$original_NewsArticle = $graph;
+						$original_NewsArticle['url'] = $this->post_url;
+						unset($original_NewsArticle['mainEntityOfPage']);
+
+						$creativeWork = array(
+							"@type"    => 'NewsArticle',
+							"mainEntityOfPage" => array(
+								"@type" => "WebPage",
+								"@id"   => get_permalink(),
+							),
+							"url"            => get_permalink(),
+							"identifier"     => $this->post_id . '_' . $this->language['code'],
+							"headline"       => mb_substr( row_escape_text( $this->translation['title'] ), 0, 110 ),
+							"datePublished"  => get_the_time( 'c', $this->post_id ),
+							"dateModified"   => get_the_modified_time( 'c', $this->post_id ),
+							"inLanguage"     => $this->language['code'],
+							"isAccessibleForFree" => true,
+							'translationOfWork' => $original_NewsArticle
+						);
+
+						$schema["@graph"][$i] = $creativeWork;
+						break;
+					}
+				}
+			}
+		}
+		return $schema;
 	}
 
 
