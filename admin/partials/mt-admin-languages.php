@@ -80,8 +80,11 @@ if (empty($mt_language_primary)) {
 
 				$structure = get_option( 'permalink_structure' ); 
 				if ($structure) {
-					$structure = str_replace( '%year%', date("Y"), $structure);
-					$structure = str_replace( '%', '', $structure);
+					$structure = str_replace(
+						array('%year%', '%monthnum%', '%day%', '%post_id%', '%' ),
+						array(date("Y"), date("m"), date("d"), '12345', '' ),
+						$structure
+					);
 				}
 
 				$i = 0;
@@ -89,7 +92,7 @@ if (empty($mt_language_primary)) {
 					$i++;
 					$langCode  = explode(',', $lang[1])[0];
 					$langLabel = str_replace(',', ', ', $lang[1]);
-					$langPath  = strtolower(str_replace('//', '/', $structure . '/' . $langCode));
+					$langPath  = strtolower(str_replace('//', '/', $structure . '/' . $langCode . '/'));
 
 					$is_disabled = '';
 					if ($mt_language_primary === $langLabel) {
