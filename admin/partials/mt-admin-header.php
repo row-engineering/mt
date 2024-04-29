@@ -2,12 +2,14 @@
 
 $submenu_html = '';
 foreach($this->pages as $key => $page) {
-	$activeClass = ($page_name === $key) ? ' is-active' : '';
-	$submenu_html .= implode("", array(
-		"\n<a class=\"mt-tab {$activeClass}\" href=\"/wp-admin/admin.php?page={$this->plugin_name}-{$key}\">",
-			"{$page['title']}",
-		"</a>"
-	));
+	if (!isset($page['hide_from_menu'])) {
+		$activeClass = ($page_name === $key) ? ' is-active' : '';
+		$submenu_html .= implode("", array(
+			"\n<a class=\"mt-tab {$activeClass}\" href=\"/wp-admin/admin.php?page={$this->plugin_name}-{$key}\">",
+				"{$page['title']}",
+			"</a>"
+		));	
+	}
 }
 
 ?>
