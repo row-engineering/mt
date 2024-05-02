@@ -1,6 +1,7 @@
 <?php
-
-define( 'BASE_PATH', realpath($_SERVER['DOCUMENT_ROOT']) );
+if ( !defined( 'BASE_PATH' ) ) {
+    define( 'BASE_PATH', realpath($_SERVER['DOCUMENT_ROOT']) );
+}
 define( 'TRANSLATION_PATH', BASE_PATH . '/wp-content/translation' );
 
 define( 'MT_LANGUAGES', array(
