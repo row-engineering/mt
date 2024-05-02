@@ -55,3 +55,127 @@
 	max-width: 130px;
 	margin-top: 10px;
 }
+
+/* Machine translations button on article page */
+
+.translate-button {
+	position: relative;
+	display: inline-block;
+	width: fit-content;
+	height: 25px;
+	padding: 0 8px;
+	border: 1px solid black;
+	border-radius: 5px 0 0 5px;
+	font-size: 1rem;
+	line-height: 2.5;
+	text-align: left;
+	vertical-align: middle;
+	letter-spacing: normal;
+	text-transform: uppercase;
+	color: #555;
+	cursor: pointer;
+	transition: all 350ms ease-out;
+}
+
+.translate-button + .translate-dropdown {
+	width: 3px;
+	border-left: none;
+	border-radius: 0 5px 5px 0;
+	vertical-align: middle;
+	transition: all 350ms ease-out;
+}
+
+.translate-button + .translate-dropdown svg {
+	right: 8px;
+}
+
+button.translate-dropdown {
+	position: relative;
+    display: inline-block;
+    width: 95px;
+    height: 25px;
+    padding: 0 14px 0 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+    font-size: 1rem;
+    line-height: 2.5;
+    letter-spacing: normal;
+    text-align: left;
+    text-transform: uppercase;
+    color: #555;
+    cursor: pointer;
+    transition: all 150ms ease-out;
+}
+
+button.translate-dropdown svg {
+    position: absolute;
+    height: 5px;
+    width: 9px;
+    right: 10px;
+    top: 9px;
+    stroke: #262626;
+    stroke-width: 2px;
+    pointer-events: none;
+    transition: transform 150ms ease-out;
+}
+
+.translations-options-wrapper {
+	position: absolute;
+    width: 140px;
+    max-height: 0;
+    border-radius: 5px;
+    margin-top: 30px;
+    overflow: hidden;
+    font-size: 1rem;
+    background: white;
+    transition: max-height .1s cubic-bezier(.19,1,.22,1);
+    z-index: 2;
+}
+
+.translations-options-wrapper.expanded {
+	max-height: 600px;
+	border: 1px solid black;
+	transition: color 150ms ease-out, max-height .1s cubic-bezier(.19,1,.22,1);
+	background: white;
+    padding: 12px 6px;
+
+}
+
+.post-subheader__meta-translation {
+    display: inline-flex;
+    position: relative;
+    transform: translateY(-2px);
+    font-size: 1rem;
+    vertical-align: top;
+	z-index: 1;
+}
+
+.post-subheader__meta-translation .translations-options-wrapper.expanded>div {
+	display: block;
+}
+
+.post-subheader__meta-translation .translations-options-wrapper .google-translate {
+	padding: 0;
+    padding-top: 10px;
+    margin: 0 10px 10px 10px;
+    border-top: .5px solid #262626;
+}
+
+
+.post-subheader__meta-translation .translations-options-wrapper .google-translate img {
+	width: 80px;
+}
+
+.post-subheader__meta-translation .translations-options-wrapper a {
+    position: relative;
+    display: block;
+    width: 100%;
+    border-bottom: none;
+    cursor: pointer;
+    padding: 0 10px 15px;
+    font-size: 1.1rem;
+}
+.post-subheader__meta-translation .translations-options-wrapper a.isDisabled {
+	pointer-events: none;
+	opacity: .5;	
+}
