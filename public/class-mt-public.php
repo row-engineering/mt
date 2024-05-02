@@ -84,6 +84,16 @@ class Mt_Public {
 		return $this->api_key;
 	}
 
+	private function get_selected_languages(){
+		$mt_enabled_languages = get_option( 'mt_enabled_languages' );
+		if (empty($mt_enabled_languages)) {
+			$this->enabled_languages = array();
+		} else {
+			$this->enabled_languages = explode(',', $mt_enabled_languages);
+		}
+		return $this->enabled_languages;
+	}
+
 	private function get_service_provider(){
 		$mt_service_provider = get_option( 'mt_service_vendor' );
 		if (!empty($mt_service_provider) && isset($mt_service_provider[0])) {
@@ -164,30 +174,13 @@ class Mt_Public {
 	 * 
 	 * @since    1.0.0
 	*/
-	public function update_global_js_var( $jsvar ) {
-
+	public function update_global_js_var( ) {
 		if (is_singular('post')) {
-
-			/*	Extended Settings plugin */
-			if ( function_exists( 'row_ext_settings' ) ) {
-				$extended_settings = row_ext_settings();
-				$hide_mt_ui = $extended_settings['row_hide_mtranslation_ui'] !== '1';
-				if ($hide_mt_ui) {
-					$jsvar['mt'] = false;
-					return $jsvar;
-				}
-			}
-
-			$jsvar['mt'] = false;
 
 			$lang_not_ok = array();
 			$lang_is_ok = array();
 
-			if (strtotime($this->post_date) < strtotime($this->cutoff_date)) {
-				return $jsvar;
-			}
-
-			if (isset($jsvar['flags'])) {
+			/*if (isset($jsvar['flags'])) {
 				foreach($jsvar['flags'] as $flag_name) {
 					if ($flag_name === $this->flag_key) {
 						return $jsvar;
@@ -196,48 +189,49 @@ class Mt_Public {
 						$lang_not_ok[] = str_replace($this->flag_key . '-', '', $flag_name);
 					}
 				}
-			}
+			}*/
 
 			foreach(MT_LANGUAGES as $lang) {				
 				if ($lang['public']) {
 					$lang_name = strtolower($lang['name']);
-					if (!in_array($lang_name, $lang_not_ok)) {
+					global $post;
+					$is_allowed = $this->is_allowed( $post, $lang );
+					if (!in_array($lang_name, $lang_not_ok) && $is_allowed) {
 						$lang_is_ok[] = $lang['code'];
 					}
 				}
 			}
 
-			// TODO Hook so we can do this check in our theme (check for human translated stories)
-
-			// if (!empty($lang_is_ok)) {
-			// 	$hn_articles = row_get_translation_list( $this->post_id, true );
-			// 	$exclude_codes = array();
-			// 	foreach($hn_articles as $hna) {
-			// 		$exclude_codes[] = $hna['code_xx'];
-			// 	}
-			// 	$lang_is_ok = array_values( array_diff($lang_is_ok, $exclude_codes) );
-			// }
+			$mt_language_primary = get_option( 'mt_language_primary' );
+			if (empty($mt_language_primary)) {
+				$mt_language_primary = 'en';
+			}
 
 			$currentLanguage = '';
 			if ($this->language !== false) {
 				$currentLanguage = $this->language['code'];
 			} else {
-				$currentLanguage = get_field( 'row_post_language', $this->post_id );
-				if ($currentLanguage) {
-					$currentLanguage = isset(LANGUAGES[$currentLanguage]['code_xx']) ? LANGUAGES[$currentLanguage]['code_xx'] : LANGUAGES[$currentLanguage]['code'];
-					if ($currentLanguage !== 'en') {
-						$lang_is_ok = false;
-					}
-				}
+				$currentLanguage = $mt_language_primary;
 			}
 
-			$jsvar['mt'] = array(
+			global $post;
+			$jsvar = array(
 				'current'   => $currentLanguage,
-				'available' => $lang_is_ok
+				'available' => $lang_is_ok,
+				'primaryLanguage' => $mt_language_primary,
+				'originalSource' => $this->post_url
 			);
-		}
 
-		return $jsvar;
+			$jsvar = json_encode($jsvar, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_NUMERIC_CHECK);
+			?>
+	
+			<script type="application/ld+json" id="mt_">
+				<?php print trim($jsvar); ?>
+			</script>
+		
+		<?php
+	
+		}
 	}
 
 	/*
@@ -267,9 +261,7 @@ class Mt_Public {
 			$this->post_date = $post->post_date;
 
 			foreach(MT_LANGUAGES as $language) {
-
 				if (isset( $wp_query->query_vars[ $language['code'] ] )) {
-
 					$is_allowed = $this->is_allowed( $post, $language );
 					if ($is_allowed) {
 
@@ -505,68 +497,26 @@ class Mt_Public {
 	*/
 		
 	private function is_allowed( $post, $language ) {
+		// check to see if language is selected in settings 
+		// to do: check tag and post id to see if allowed
+		$disabled_translation_posts = get_option( 'mt_excluded_posts' );
+		$disabled_translation_posts = explode(',', $disabled_translation_posts);
+		$disabled_tags = get_option('mt_excluded_tag_id');
+		$disabled_tags = explode(',', $disabled_tags);
 
-		return true;
-
-		// $is_too_old = $this->restrict_by_age( $post );
-		// if ($is_too_old) {
-		// 	return false;
-		// }
-
-		// $is_flagged = $this->is_flagged( $post->ID, $language );
-		// if ($is_flagged) {
-		// 	return false;
-		// }
-
-		// $is_human_translation = $this->is_conflicting_translation( $post->ID, $language );
-		// if ($is_human_translation) {
-		// 	return false;
-		// }
-		
-		// return true;
-	}
-
-	/*
-	Don't allow machine translation in a language we where have a human translation
-	*/
-	private function is_conflicting_translation( $postId, $language ){
-
-		$hn_articles = row_get_translation_list( $postId );
-		foreach($hn_articles as $a) {
-			if ($language['code'] === $a['code_xx']  ) {
-				return true;
+		if (in_array($language['code'], $this->get_selected_languages()) && !in_array($post->ID, $disabled_translation_posts)) {
+			$post_tags = get_the_tags($post);
+			foreach ($post_tags as $tag) {
+				if (in_array($tag->term_id, $disabled_tags)) {
+					return false;
+				}
+				
 			}
-		}
-		return false;
-	}
-
-	private function is_flagged( $postId, $language ) {
-
-		$language_name = $language['name'];
-		$this->flags = get_article_flags( $postId );
-
-	//	Check for general exclusion
-		if (in_array($this->flag_key, $this->flags)) { return true; }
-
-	//	Check for language specific exclusion
-		$flag_key_lang = $this->flag_key . '-' . strtolower($language_name);
-		if (in_array($flag_key_lang, $this->flags)) { return true; }
-
-	//	Check that this is an English language article
-		$language_code = get_field( 'row_post_language', $postId );
-		if ($language_code !== 'eng') {
-			return true;
-		}
-
-		return false;
-	}
-
-	public function restrict_by_age( $post ) {
-		if (isset($this->cutoff_date) && strtotime($post->post_date) < strtotime($this->cutoff_date)) {
 			return true;
 		}
 		return false;
 	}
+
 
 /* Dealing with COntent */
 
