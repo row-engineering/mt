@@ -6,11 +6,11 @@
  * Loads and defines the internationalization files for this plugin
  * so that it is ready for translation.
  *
- * @link       https://https://github.com/donohoe/
+ * @link       https://github.com/row-engineering/mt
  * @since      1.0.0
  *
- * @package    Mt
- * @subpackage Mt/includes
+ * @package    Matr
+ * @subpackage Matr/includes
  */
 
 /**
@@ -20,11 +20,11 @@
  * so that it is ready for translation.
  *
  * @since      1.0.0
- * @package    Mt
- * @subpackage Mt/includes
+ * @package    Matr
+ * @subpackage Matr/includes
  * @author     Michael Donohoe <donohoe@restofworld.org>
  */
-class Mt_i18n {
+class Matr_i18n {
 
 
 	/**
@@ -35,7 +35,7 @@ class Mt_i18n {
 	public function load_plugin_textdomain() {
 
 		load_plugin_textdomain(
-			'mt',
+			'matr',
 			false,
 			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
 		);

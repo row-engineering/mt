@@ -3,11 +3,11 @@
 /**
  * Fired during plugin activation
  *
- * @link       https://https://github.com/donohoe/
+ * @link       https://github.com/row-engineering/mt
  * @since      1.0.0
  *
- * @package    Mt
- * @subpackage Mt/includes
+ * @package    Matr
+ * @subpackage Matr/includes
  */
 
 /**
@@ -16,21 +16,19 @@
  * This class defines all code necessary to run during the plugin's activation.
  *
  * @since      1.0.0
- * @package    Mt
- * @subpackage Mt/includes
+ * @package    Matr
+ * @subpackage Matr/includes
  * @author     Michael Donohoe <donohoe@restofworld.org>
  */
-class Mt_Activator {
+class Matr_Activator {
 
 	/**
-	 * Short Description. (use period)
-	 *
-	 * Long Description.
+	 * Rebuild rewrite rules on the next request, once translation endpoints are registered.
 	 *
 	 * @since    1.0.0
 	 */
 	public static function activate() {
-
+		update_option( 'matr_flush_rewrite_rules', 1, false );
 	}
 
 }

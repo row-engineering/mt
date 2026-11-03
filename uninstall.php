@@ -19,10 +19,10 @@
  * For more information, see the following discussion:
  * https://github.com/tommcfarlin/WordPress-Plugin-Boilerplate/pull/123#issuecomment-28541913
  *
- * @link       https://https://github.com/donohoe/
+ * @link       https://github.com/row-engineering/mt
  * @since      1.0.0
  *
- * @package    Mt
+ * @package    Matr
  */
 
 // If uninstall not called from WordPress, then exit.

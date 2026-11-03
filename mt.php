@@ -8,20 +8,22 @@
  * registers the activation and deactivation functions, and defines a function
  * that starts the plugin.
  *
- * @link              https://https://github.com/donohoe/
+ * @link              https://github.com/row-engineering/mt
  * @since             1.0.0
- * @package           Mt
+ * @package           Matr
  *
  * @wordpress-plugin
  * Plugin Name:       Machine Translation
- * Plugin URI:        https://https://github.com/row-engineering/mt
- * Description:       Story translation plugin for news sites
- * Version:           1.0.0
+ * Plugin URI:        https://github.com/row-engineering/mt
+ * Description:       Machine translation of posts into multiple languages, for news sites.
+ * Version:           0.1.0
+ * Requires at least: 6.0
+ * Requires PHP:      8.0
  * Author:            Michael Donohoe
- * Author URI:        https://https://github.com/donohoe/
- * License:           GPL-2.0+
- * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
- * Text Domain:       mt
+ * Author URI:        https://github.com/donohoe/
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       matr
  * Domain Path:       /languages
  */
 
@@ -31,48 +33,44 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 /**
- * Currently plugin version.
- * Start at version 1.0.0 and use SemVer - https://semver.org
- * Rename this for your plugin and update it as you release new versions.
+ * Current plugin version. Uses SemVer (https://semver.org); 0.x while the hooks may still change.
  */
-define( 'MT_VERSION', '1.0.0' );
+define( 'MATR_VERSION', '0.1.0' );
 
 /**
- * Currently plugin version.
- * Start at version 1.0.0 and use SemVer - https://semver.org
- * Rename this for your plugin and update it as you release new versions.
+ * Plugin basename, e.g. "mt/mt.php".
  */
-define( 'MT_BASENAME', plugin_basename( __FILE__ ) );
+define( 'MATR_BASENAME', plugin_basename( __FILE__ ) );
 
 
-define( 'MT_PATH', plugin_dir_path(__FILE__) );
+define( 'MATR_PATH', plugin_dir_path(__FILE__) );
 
 /**
  * The code that runs during plugin activation.
- * This action is documented in includes/class-mt-activator.php
+ * This action is documented in includes/class-matr-activator.php
  */
-function activate_mt() {
-	require_once plugin_dir_path( __FILE__ ) . 'includes/class-mt-activator.php';
-	Mt_Activator::activate();
+function activate_matr() {
+	require_once plugin_dir_path( __FILE__ ) . 'includes/class-matr-activator.php';
+	Matr_Activator::activate();
 }
 
 /**
  * The code that runs during plugin deactivation.
- * This action is documented in includes/class-mt-deactivator.php
+ * This action is documented in includes/class-matr-deactivator.php
  */
-function deactivate_mt() {
-	require_once plugin_dir_path( __FILE__ ) . 'includes/class-mt-deactivator.php';
-	Mt_Deactivator::deactivate();
+function deactivate_matr() {
+	require_once plugin_dir_path( __FILE__ ) . 'includes/class-matr-deactivator.php';
+	Matr_Deactivator::deactivate();
 }
 
-register_activation_hook( __FILE__, 'activate_mt' );
-register_deactivation_hook( __FILE__, 'deactivate_mt' );
+register_activation_hook( __FILE__, 'activate_matr' );
+register_deactivation_hook( __FILE__, 'deactivate_matr' );
 
 /**
  * The core plugin class that is used to define internationalization,
  * admin-specific hooks, and public-facing site hooks.
  */
-require plugin_dir_path( __FILE__ ) . 'includes/class-mt.php';
+require plugin_dir_path( __FILE__ ) . 'includes/class-matr.php';
 
 /**
  * Begins execution of the plugin.
@@ -83,10 +81,10 @@ require plugin_dir_path( __FILE__ ) . 'includes/class-mt.php';
  *
  * @since    1.0.0
  */
-function run_mt() {
+function run_matr() {
 
-	$plugin = new Mt();
+	$plugin = new Matr();
 	$plugin->run();
 
 }
-run_mt();
+run_matr();

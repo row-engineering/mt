@@ -3,11 +3,11 @@
 /**
  * Register all actions and filters for the plugin
  *
- * @link       https://https://github.com/donohoe/
+ * @link       https://github.com/row-engineering/mt
  * @since      1.0.0
  *
- * @package    Mt
- * @subpackage Mt/includes
+ * @package    Matr
+ * @subpackage Matr/includes
  */
 
 /**
@@ -17,11 +17,11 @@
  * the plugin, and register them with the WordPress API. Call the
  * run function to execute the list of actions and filters.
  *
- * @package    Mt
- * @subpackage Mt/includes
+ * @package    Matr
+ * @subpackage Matr/includes
  * @author     Michael Donohoe <donohoe@restofworld.org>
  */
-class Mt_Loader {
+class Matr_Loader {
 
 	/**
 	 * The array of actions registered with WordPress.

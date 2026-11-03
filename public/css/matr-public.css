@@ -1,0 +1,283 @@
+/**
+ * All of the CSS for your public-facing functionality should be
+ * included in this file.
+ */
+
+/* stylelint-disable declaration-no-important */
+
+.matr_disclaimer {
+	all: revert;
+	display: block;
+	max-width: 620px;
+	border: 1px solid #ccc;
+	border-radius: 10px;
+	padding: 12px;
+	font-size: 12px;
+	margin: 1em auto 0 auto;
+	font-family: Arial, sans-serif;
+}
+
+.matr_disclaimer p {
+	font-size: 14px;
+	font-family: Arial, sans-serif;
+	padding: 0;
+	margin: 0 0 0.92em 0;
+}
+
+.matr_disclaimer p:last-child {
+	margin-bottom: 0;
+}
+
+#matr_disclaimer_before {
+	margin: 0 auto 24px auto;
+	border: 1px solid #ccc;
+	max-width: 620px;
+}
+
+#matr_disclaimer_before p {
+	margin: 0;
+}
+
+/*
+	Google Logo attribution
+	Adjacent to content, below article
+	https://cloud.google.com/translate/attribution
+*/
+#content article>.post-footer {
+	margin-top: 2rem !important;
+}
+
+#matr_attribution {
+	all: revert;
+	margin: 0;
+}
+
+#matr_attribution img {
+	max-width: 160px;
+}
+
+/*# sourceMappingURL=data:application/json;charset=utf8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImFydGljbGUvdHJhbnNsYXRpb24uc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtBQUVBO0VBQ0M7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0M7RUFDQTtFQUNBOzs7QUFJRjtFQUNDOztBQUNBO0VBQ0M7OztBQUlGO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFLQTtFQUNDOzs7QUFHRDtFQUNDOztBQUNBO0VBQ0MiLCJmaWxlIjoiYXJ0aWNsZS90cmFuc2xhdGlvbi5jc3MiLCJzb3VyY2VzQ29udGVudCI6WyIvKiBzdHlsZWxpbnQtZGlzYWJsZSBkZWNsYXJhdGlvbi1uby1pbXBvcnRhbnQgKi9cblxuLm10X2Rpc2NsYWltZXIge1xuXHRib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1icmlnaHQpOyBcblx0Ym9yZGVyLXJhZGl1czogMTBweDsgXG5cdHBhZGRpbmc6IDEycHg7IFxuXHRmb250LXNpemU6IDEycHg7IFxuXHRtYXJnaW46IDI4cHggMCAwIDA7IFxuXHRmb250LWZhbWlseTpBcmlhbCwgc2Fucy1zZXJpZjtcblxuXHRwIHtcblx0XHRmb250LXNpemU6IDE0cHg7XG5cdFx0Zm9udC1mYW1pbHk6IEFyaWFsLCBzYW5zLXNlcmlmO1xuXHRcdHBhZGRpbmc6IDA7XG5cdH1cbn1cblxuI210X2Rpc2NsYWltZXJfYmVmb3JlIHtcblx0bWFyZ2luOiAwIGF1dG8gMjRweCBhdXRvO1xuXHRwIHtcblx0XHRtYXJnaW46IDA7XG5cdH1cbn1cblxuLypcblx0R29vZ2xlIExvZ28gYXR0cmlidXRpb25cblx0QWRqYWNlbnQgdG8gY29udGVudCwgYmVsb3cgYXJ0aWNsZVxuXHRodHRwczovL2Nsb3VkLmdvb2dsZS5jb20vdHJhbnNsYXRlL2F0dHJpYnV0aW9uXG4qL1xuI2NvbnRlbnQgYXJ0aWNsZSA+IC5wb3N0LWZvb3RlciB7XG5cdG1hcmdpbi10b3A6IDJyZW0gIWltcG9ydGFudDtcbn1cblxuI210X2F0dHJpYnV0aW9uIHtcblx0bWFyZ2luOiAwIDAgMS42ZW0gMDtcblx0aW1nIHtcblx0XHRtYXgtd2lkdGg6IDIwMHB4O1xuXHR9XG59Il19 */
+
+.matr_disclaimer img {
+	display: block;
+	height: auto;
+	width: 100%;
+	max-width: 130px;
+	margin: 0.42em 0 0 0;
+}
+/*
+	Language menu
+	Ported from the Rest of World article menu (_translate-button.scss). Uses the theme's
+	--primary / --ash / --basalt / --body colours when defined, with neutral fallbacks.
+*/
+.matr-language-menu {
+	/*
+		Theme colours when defined (Orbis), otherwise follow the page: its text colour, and
+		its background (Canvas here; the script swaps in the real background behind the menu).
+		Never the OS dark-mode setting, which a light-only theme doesn't follow.
+	*/
+	--matr-accent: var(--primary, #0783be);
+	--matr-text: var(--ash, currentColor);
+	--matr-muted: var(--basalt, color-mix(in srgb, currentColor 35%, transparent));
+	--matr-bg: var(--body, Canvas);
+	--matr-on-accent: var(--white, #ffffff);
+	--matr-border: 1px solid var(--matr-accent);
+	--matr-ease: cubic-bezier(0.19, 1, 0.22, 1);
+	/*
+		Sit in the content column, like the opening disclaimer. Width: the theme's
+		--content-width, else block themes' content size, else the disclaimer's 620px.
+	*/
+	box-sizing: border-box;
+	margin: 0 auto 1.5em auto;
+	max-width: var(--content-width, var(--wp--style--global--content-size, 620px));
+}
+
+.matr-language-menu--after_1,
+.matr-language-menu--after_2 {
+	margin-top: 1.5em;
+}
+
+.matr-language-menu .post-subheader__meta-translation {
+	all: revert;
+	position: relative;
+	scroll-margin-top: 40vh;
+	display: inline-flex;
+	flex-shrink: 0;
+	font-size: 1rem;
+	z-index: 14;
+}
+
+.matr-language-menu .translate-dropdown {
+	position: relative;
+	display: inline-block;
+	width: auto;
+	min-width: 98px;
+	height: 25px;
+	margin: 0;
+	padding-block: 0;
+	padding-inline: 10px 28px;
+	border: var(--matr-border);
+	border-radius: 5px;
+	font: inherit;
+	font-size: 0.75rem;
+	line-height: 23px;
+	letter-spacing: .08em;
+	text-align: start;
+	text-transform: uppercase;
+	color: var(--matr-text);
+	background: var(--matr-bg);
+	cursor: pointer;
+	transition: all 150ms ease-out;
+}
+
+.matr-language-menu .translate-dropdown:hover,
+.matr-language-menu .translate-dropdown:focus-visible {
+	color: var(--matr-on-accent);
+	background: var(--matr-accent);
+	transition: all 350ms ease-out;
+}
+
+.matr-language-menu .translate-dropdown svg {
+	position: absolute;
+	height: 5px;
+	width: 9px;
+	inset-inline-end: 9px;
+	top: 9px;
+	stroke: var(--matr-muted);
+	stroke-width: 2px;
+	pointer-events: none;
+	transition: transform 150ms ease-out;
+}
+
+.matr-language-menu .translate-dropdown:hover svg,
+.matr-language-menu .translate-dropdown:focus-visible svg {
+	stroke: var(--matr-on-accent);
+}
+
+.matr-language-menu .translate-dropdown.expanded svg {
+	transform: rotate(180deg);
+}
+
+.matr-language-menu .translate-button {
+	position: relative;
+	display: inline-block;
+	width: fit-content;
+	height: 23px;
+	padding: 0 8px;
+	border: var(--matr-border);
+	border-start-start-radius: 5px;
+	border-end-start-radius: 5px;
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+	font-size: 0.75rem;
+	line-height: 23px;
+	text-align: start;
+	vertical-align: middle;
+	letter-spacing: normal;
+	text-decoration: none;
+	text-transform: uppercase;
+	color: var(--matr-text);
+	background: var(--matr-bg);
+	cursor: pointer;
+	transition: all 350ms ease-out;
+}
+
+.matr-language-menu .translate-button:hover,
+.matr-language-menu .translate-button:focus-visible {
+	background: var(--matr-accent);
+	color: var(--matr-on-accent);
+}
+
+/* Chevron-only toggle next to the "Read in …" button */
+.matr-language-menu .translate-button + .translate-dropdown {
+	width: 28px;
+	/* height: 27px; */
+	min-width: 0;
+	padding: 0;
+	border-inline-start: none;
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+	border-start-end-radius: 5px;
+	border-end-end-radius: 5px;
+	vertical-align: middle;
+	transition: all 350ms ease-out;
+}
+
+.matr-language-menu .translate-button + .translate-dropdown svg {
+	inset-inline-end: 9px;
+}
+
+.matr-language-menu .translations-options-wrapper {
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	min-width: 100%;
+	width: 140px;
+	max-height: 0;
+	border-radius: 5px;
+	margin-top: 30px;
+	overflow: hidden;
+	font-size: 1rem;
+	background: var(--matr-bg);
+	transition: max-height 0.1s var(--matr-ease);
+	z-index: 2;
+}
+
+.matr-language-menu .translations-options-wrapper.expanded {
+	max-height: 600px;
+	border: var(--matr-border);
+	transition: color 150ms ease-out, max-height 0.1s var(--matr-ease);
+}
+
+.matr-language-menu .translations-options-wrapper > div:first-child {
+	padding: 10px 10px 0;
+}
+
+.matr-language-menu .translations-options-wrapper a {
+	position: relative;
+	display: block;
+	width: 100%;
+	border-bottom: none;
+	color: var(--matr-text);
+	text-decoration: none;
+	cursor: pointer;
+	padding: 0 0 8px;
+	font-size: 0.9rem;
+}
+
+.matr-language-menu .translations-options-wrapper a:hover,
+.matr-language-menu .translations-options-wrapper a:focus-visible {
+	color: var(--matr-accent);
+	transition: color 150ms ease-out;
+}
+
+.matr-language-menu .translations-options-wrapper a.is-disabled {
+	pointer-events: none;
+	opacity: 0.5;
+}
+
+.matr-language-menu .google-translate {
+	/* padding: 10px 0 0;
+	margin: 0 10px 10px;
+	*/
+	border-top: 0.5px solid var(--matr-muted); 
+	margin: 0;
+	padding: 0
+}
+
+.matr-language-menu .google-translate img {
+	display: block;
+	width: 80px;
+	height: auto;
+	margin: 0.62em;
+}
+
+@media (max-width: 767px) {
+	.matr-language-menu .translations-options-wrapper a {
+		padding: 0 0 15px;
+		font-size: 1rem;
+	}
+	.matr-language-menu .translations-options-wrapper > div:first-child {
+		padding-top: 15px;
+	}
+}

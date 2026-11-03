@@ -1,0 +1,52 @@
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
+	<style>
+		body { overflow: hidden; height: 100vh; width: 100vw; margin: 0; }
+		div { font: 700 8vw/1 sans-serif; text-align: center; white-space: nowrap; margin-top: 38vh; color: #242ef7; }
+	</style>
+	<title>Hello</title>
+</head>
+<body>
+	<div>&nbsp;</div>
+	<script>
+		(function () {
+			function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+			var above = [0x300, 0x301, 0x302, 0x303, 0x304, 0x306, 0x307, 0x308, 0x30A, 0x30B, 0x30C];
+			var below = [0x323, 0x326, 0x327, 0x328, 0x331];
+			var letters = 'rest of world'.split('');
+			var slots = letters.map(function (c, i) { return c === ' ' ? -1 : i; }).filter(function (i) { return i >= 0; });
+			var marks = letters.map(function () { return ''; });
+			var el = document.querySelector('div');
+
+			function accent() {
+				return String.fromCharCode(pick(above)) + (Math.random() < 0.3 ? String.fromCharCode(pick(below)) : '');
+			}
+			function count() {
+				return marks.filter(Boolean).length;
+			}
+			function render() {
+				document.title = el.textContent = letters.map(function (c, i) { return c + marks[i]; }).join('');
+			}
+
+			slots.forEach(function (i) { if (Math.random() < 0.5) marks[i] = accent(); });
+			while (count() < 2) marks[pick(slots)] = accent();
+			render();
+
+			setInterval(function () {
+				var i = pick(slots);
+				if (marks[i] && count() > 2 && Math.random() < 0.5) {
+					marks[i] = '';
+				} else {
+					var next;
+					do { next = accent(); } while (next === marks[i]);
+					marks[i] = next;
+				}
+				render();
+			}, 1000);
+			console.log('All your base are belong to us');
+		})();
+	</script>
+</body>
+</html>

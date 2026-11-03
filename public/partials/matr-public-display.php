@@ -5,11 +5,11 @@
  *
  * This file is used to markup the public-facing aspects of the plugin.
  *
- * @link       https://https://github.com/donohoe/
+ * @link       https://github.com/row-engineering/mt
  * @since      1.0.0
  *
- * @package    Mt
- * @subpackage Mt/public/partials
+ * @package    Matr
+ * @subpackage Matr/public/partials
  */
 ?>
 

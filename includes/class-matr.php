@@ -6,11 +6,11 @@
  * A class definition that includes attributes and functions used across both the
  * public-facing side of the site and the admin area.
  *
- * @link       https://https://github.com/donohoe/
+ * @link       https://github.com/row-engineering/mt
  * @since      1.0.0
  *
- * @package    Mt
- * @subpackage Mt/includes
+ * @package    Matr
+ * @subpackage Matr/includes
  */
 
 /**
@@ -23,11 +23,11 @@
  * version of the plugin.
  *
  * @since      1.0.0
- * @package    Mt
- * @subpackage Mt/includes
+ * @package    Matr
+ * @subpackage Matr/includes
  * @author     Michael Donohoe <donohoe@restofworld.org>
  */
-class Mt {
+class Matr {
 
 	/**
 	 * The loader that's responsible for maintaining and registering all hooks that power
@@ -35,7 +35,7 @@ class Mt {
 	 *
 	 * @since    1.0.0
 	 * @access   protected
-	 * @var      Mt_Loader    $loader    Maintains and registers all hooks for the plugin.
+	 * @var      Matr_Loader    $loader    Maintains and registers all hooks for the plugin.
 	 */
 	protected $loader;
 
@@ -67,12 +67,8 @@ class Mt {
 	 * @since    1.0.0
 	 */
 	public function __construct() {
-		if ( defined( 'MT_VERSION' ) ) {
-			$this->version = MT_VERSION;
-		} else {
-			$this->version = '1.0.0';
-		}
-		$this->plugin_name = 'mt';
+		$this->version = MATR_VERSION;
+		$this->plugin_name = 'matr';
 
 		$this->load_dependencies();
 		$this->set_locale();
@@ -87,10 +83,10 @@ class Mt {
 	 *
 	 * Include the following files that make up the plugin:
 	 *
-	 * - Mt_Loader. Orchestrates the hooks of the plugin.
-	 * - Mt_i18n. Defines internationalization functionality.
-	 * - Mt_Admin. Defines all hooks for the admin area.
-	 * - Mt_Public. Defines all hooks for the public side of the site.
+	 * - Matr_Loader. Orchestrates the hooks of the plugin.
+	 * - Matr_i18n. Defines internationalization functionality.
+	 * - Matr_Admin. Defines all hooks for the admin area.
+	 * - Matr_Public. Defines all hooks for the public side of the site.
 	 *
 	 * Create an instance of the loader which will be used to register the hooks
 	 * with WordPress.
@@ -104,38 +100,38 @@ class Mt {
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-mt-loader.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-matr-loader.php';
 
 		/**
 		 * The class responsible for defining internationalization functionality
 		 * of the plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-mt-i18n.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-matr-i18n.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-mt-admin.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-matr-admin.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the public-facing
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-mt-public.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-matr-public.php';
 
 		/**
 		 * The class responsible for defining all actions for actual Translation work
 		 */
-		// require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-mt-translate.php';
+		// require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-matr-translate.php';
 
-		$this->loader = new Mt_Loader();
+		$this->loader = new Matr_Loader();
 
 	}
 
 	/**
 	 * Define the locale for this plugin for internationalization.
 	 *
-	 * Uses the Mt_i18n class in order to set the domain and to register the hook
+	 * Uses the Matr_i18n class in order to set the domain and to register the hook
 	 * with WordPress.
 	 *
 	 * @since    1.0.0
@@ -143,7 +139,7 @@ class Mt {
 	 */
 	private function set_locale() {
 
-		$plugin_i18n = new Mt_i18n();
+		$plugin_i18n = new Matr_i18n();
 
 		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
 
@@ -158,7 +154,7 @@ class Mt {
 	 */
 	private function define_admin_hooks() {
 
-		$plugin_admin = new Mt_Admin( $this->get_plugin_name(), $this->get_version() );
+		$plugin_admin = new Matr_Admin( $this->get_plugin_name(), $this->get_version() );
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
@@ -173,27 +169,39 @@ class Mt {
 	 */
 	private function define_public_hooks() {
 
-	//	TODO: DEV ONLY
-		flush_rewrite_rules(true);
+		/*
+			Rewrite rules are only flushed when something that affects the endpoints changes
+			(activation, service status, enabled languages). The flush itself is deferred to
+			the next 'init' so the endpoints for the new settings are registered first.
+		*/
+		$this->loader->add_action( 'init', $this, 'maybe_flush_rewrite_rules', 99 );
+		foreach ( array( 'matr_service_status', 'matr_enabled_languages' ) as $option ) {
+			$this->loader->add_action( "add_option_{$option}",    $this, 'schedule_rewrite_flush' );
+			$this->loader->add_action( "update_option_{$option}", $this, 'schedule_rewrite_flush' );
+		}
 
-		$plugin_public = new Mt_Public( $this->get_plugin_name(), $this->get_version() );
+		$plugin_public = new Matr_Public( $this->get_plugin_name(), $this->get_version() );
+
+		// Clear saved translations when a post changes, even while the service is disabled
+		$this->loader->add_action( 'post_updated',       $plugin_public, 'invalidate_on_update', 10, 3 );
+		$this->loader->add_action( 'before_delete_post', $plugin_public, 'invalidate_on_delete', 10, 2 );
 
         /* 
 			If plugin is enabled, and more than 1 language chosen, then run else skip 
 		*/
 
-		$mt_service_status = get_option( 'mt_service_status' );
+		$matr_service_status = get_option( 'matr_service_status' );
 
-		if (!empty($mt_service_status) && $mt_service_status[0] === 'enabled') {
+		if (!empty($matr_service_status) && $matr_service_status[0] === 'enabled') {
 
-			$mt_enabled_languages = get_option( 'mt_enabled_languages' );
+			$matr_enabled_languages = get_option( 'matr_enabled_languages' );
 
-			if (!empty($mt_enabled_languages)) {
+			if (!empty($matr_enabled_languages)) {
 				$this->loader->add_action( 'init',               $plugin_public, 'add_translation_endpoints', 1 );
 				$this->loader->add_action( 'template_redirect',  $plugin_public, 'prep_for_translation' );
-				$this->loader->add_filter( 'row_js_var',         $plugin_public, 'update_global_js_var' , 20, 1 );
 				$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
 				$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
+				$this->loader->add_filter( 'the_content',        $plugin_public, 'add_language_menu_to_content', Matr_Public::get_menu_position() === 'above' ? 96 : 20 );
 			}
 		}
 	}
@@ -205,6 +213,27 @@ class Mt {
 	 */
 	public function run() {
 		$this->loader->run();
+	}
+
+	/**
+	 * Flag that rewrite rules need to be rebuilt on the next request.
+	 *
+	 * @since    1.0.0
+	 */
+	public static function schedule_rewrite_flush() {
+		update_option( 'matr_flush_rewrite_rules', 1, false );
+	}
+
+	/**
+	 * Flush rewrite rules once, if flagged, after endpoints have been registered.
+	 *
+	 * @since    1.0.0
+	 */
+	public function maybe_flush_rewrite_rules() {
+		if ( get_option( 'matr_flush_rewrite_rules' ) ) {
+			delete_option( 'matr_flush_rewrite_rules' );
+			flush_rewrite_rules( false );
+		}
 	}
 
 	/**
@@ -222,7 +251,7 @@ class Mt {
 	 * The reference to the class that orchestrates the hooks with the plugin.
 	 *
 	 * @since     1.0.0
-	 * @return    Mt_Loader    Orchestrates the hooks of the plugin.
+	 * @return    Matr_Loader    Orchestrates the hooks of the plugin.
 	 */
 	public function get_loader() {
 		return $this->loader;
