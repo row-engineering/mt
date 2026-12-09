@@ -81,7 +81,7 @@ Open a post and add the language code to its address, for example `/post/es`. Yo
 
 ## How translations work
 
-**Which posts are translated:** published posts written in the source language, that aren't password protected and aren't excluded. Drafts, private, scheduled and password-protected posts are never translated. Pages aren't translated.
+**Which posts are translated:** published posts written in the source language, that aren't password protected and aren't excluded. Drafts, private, scheduled and password-protected posts are never translated. Pages and other post types aren't translated.
 
 **When a translation is made:** the first time someone opens it. That first visit takes a few seconds longer while Google translates the post. After that, the saved copy is served.
 
@@ -156,5 +156,7 @@ By default the plugin has its own **Translations** item in the admin sidebar. To
 **Very long posts always show the original.** Google limits how much text a single request can contain, so very long posts can't be translated yet. This is a known limitation.
 
 **A language is enabled but not in the menu.** Tick **In menu** for it on the Languages page. Enabled languages stay out of the menu until you do, so they can be reviewed first. Their addresses work either way.
+
+**The Cache page says translations can't be saved.** WordPress can't write to the translation folder, which some hosts make read-only. Translations still work, but each one is only kept for a week before it's translated, and billed, again. Ask your developer to make the folder writable or move it (see the [Developer Guide](developer-guide.md#constants)).
 
 **The menu doesn't look right after an update.** Hard-refresh the page (Shift + reload) to load the latest styles.

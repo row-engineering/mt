@@ -19,7 +19,7 @@ Translated HTML is third-party output, so it is always filtered through `wp_kses
 
 `is_allowed()` checks these in order. Only the first can't be overridden:
 
-1. The post is published and not password protected.
+1. It's a post (not a page or custom post type), published and not password protected.
 2. The post is written in the source language (`matr_post_source_language`).
 3. It isn't older than the cutoff (`matr_cutoff_date`), and isn't excluded by post ID or tag.
 4. There is no human translation in that language (`matr_has_human_translation`).
@@ -42,9 +42,14 @@ Translations are saved as JSON at `MATR_TRANSLATION_PATH/{language}/{year}/{post
 ```
 
 - Only successful translations are saved. Reading a translation never creates folders.
+- If the file can't be written (for example, a read-only `wp-content`), the translation is kept in a transient for a week instead, so visits don't trigger a new, billed translation each time. The Cache page shows a warning, and those translations aren't listed there.
 - Saved translations are cleared by `post_updated` when the title, content, excerpt, slug, date, status or password changes (`matr_should_invalidate`). Both the old and new slug and date locations are cleared. `before_delete_post` clears them too.
 - Clearing scans every language folder, so translations into since-disabled languages go as well.
 - The **Cache** admin page lists the files and deletes them. Paths are checked with `realpath()` to stay inside `MATR_TRANSLATION_PATH`.
+
+## Uninstalling
+
+Deleting the plugin from **Plugins** removes its settings (every `matr_*` option, including the API key), its transients and translation locks, and the saved translation files (only `{language}/{year}/*.json` inside `MATR_TRANSLATION_PATH`, plus the folders once empty). On multisite this runs for every site. Deactivating the plugin removes nothing.
 
 ## Constants
 
