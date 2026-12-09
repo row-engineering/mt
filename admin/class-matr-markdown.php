@@ -5,7 +5,8 @@
  *
  * Supports what the guides use: headings (with ids), paragraphs, bulleted and numbered lists
  * (with nesting), fenced code, tables, block quotes, horizontal rules, and inline code, bold,
- * italic and links. All text is escaped; links are passed through a resolver and esc_url().
+ * italic, links and images. All text is escaped; link and image URLs are passed through a
+ * resolver and esc_url().
  *
  * @link       https://github.com/row-engineering/mt
  * @since      1.0.0
@@ -20,8 +21,14 @@ class Matr_Markdown {
 	 */
 	private $resolve_link;
 
-	public function __construct( callable $resolve_link ) {
-		$this->resolve_link = $resolve_link;
+	/**
+	 * @var callable Maps a Markdown image source to a URL: function( $url ) : string
+	 */
+	private $resolve_image;
+
+	public function __construct( callable $resolve_link, callable $resolve_image ) {
+		$this->resolve_link  = $resolve_link;
+		$this->resolve_image = $resolve_image;
 	}
 
 	public function render( $markdown ) {
@@ -214,6 +221,12 @@ class Matr_Markdown {
 		}, $text );
 
 		$text = $this->escape( $text );
+
+		// Images: ![alt](url). Before links, which would otherwise match the same brackets
+		$text = preg_replace_callback( '/!\[([^\]]*)\]\(([^)\s]+)\)/', function( $m ) {
+			$url = call_user_func( $this->resolve_image, html_entity_decode( $m[2], ENT_QUOTES ) );
+			return '<img src="' . esc_url( $url ) . '" alt="' . $m[1] . '">';
+		}, $text );
 
 		// Links: [text](url)
 		$text = preg_replace_callback( '/\[([^\]]+)\]\(([^)\s]+)\)/', function( $m ) {

@@ -4,6 +4,12 @@
  */
 
 
+/* Update/upgrade prompt */
+
+.update-nag {
+    margin: 15px;
+}
+
 /* Header and Navigation */
 
 .matr-admin-page {
@@ -415,6 +421,8 @@ td.matr-lang-path {
 
 .matr-docs p,
 .matr-docs li { font-size: 14px; }
+
+.matr-docs img { max-width: 100%; height: auto; }
 
 .matr-docs ul,
 .matr-docs ol { margin-left: 1.6em; }

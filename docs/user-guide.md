@@ -13,6 +13,8 @@ This guide covers setup and everyday use. For filters, functions and theme integ
 - **Saved translations**, so each post is translated, and billed, once per language until it changes.
 - **Search-friendly pages:** translated titles, the correct language and text direction, and links between each translation and its original.
 
+![Screenshot](../assets/images/preview.gif)
+
 ## Requirements
 
 - WordPress 6.0 or later, and PHP 8.0 or later.
