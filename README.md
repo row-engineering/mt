@@ -41,6 +41,10 @@ Bug reports and pull requests are welcome. [Pick an issue](https://github.com/ro
 
 MT is developed by the engineering team at [Rest of World](https://restofworld.org/).
 
+## Credits
+
+MT grew out of the machine translation features in Orbis, [Rest of World](https://restofworld.org/)'s WordPress theme, built by [Michael Donohoe](https://github.com/donohoe), [Anna Rasshivkina](https://github.com/annafractuous) and [Lilly Lou](https://github.com/lilyhlou).
+
 ## License
 
 GPL. See [LICENSE](LICENSE).
