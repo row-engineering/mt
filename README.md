@@ -8,11 +8,7 @@ A WordPress plugin to enable machine translations of posts across multiple langu
 
 ## Supporting MT
 
-MT is an open source project with its ongoing development made possible entirely by the enginnering team at Rest of World - and potentially others in the future. If you'd like to support these efforts, please consider donation which will also help support our global journalism efforts:
-
-- [Donate to Rest of World](https://restofworld.org/donate/).
-
-Rest of World is a 501(c)(3) nonprofit organization and donations in the USA are tax-deductible.
+MT is an open source project with its ongoing development made possible entirely by the enginnering team at Rest of World - and potentially others in the future.
 
 ### Development
 
