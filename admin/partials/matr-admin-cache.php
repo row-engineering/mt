@@ -57,6 +57,13 @@ if ( $matr_filter !== '' ) {
 
 $matr_page_url = admin_url( 'admin.php?page=matr-cache' );
 
+// Translations are saved into the folder, or its nearest existing parent until it's created
+$matr_writable_dir = $matr_cache_root;
+while ( ! is_dir( $matr_writable_dir ) && dirname( $matr_writable_dir ) !== $matr_writable_dir ) {
+	$matr_writable_dir = dirname( $matr_writable_dir );
+}
+$matr_cache_writable = wp_is_writable( $matr_writable_dir );
+
 $matr_language_name = function( $code ) {
 	$language = Matr_Public::$instance ? Matr_Public::$instance->get_language( $code ) : false;
 	return $language ? $language['name'] : $code;
@@ -67,6 +74,12 @@ $matr_language_name = function( $code ) {
 	<?php if ( isset( $_GET['matr_deleted'] ) ) : $matr_deleted = absint( $_GET['matr_deleted'] ); ?>
 		<div class="notice notice-success is-dismissible inline">
 			<p><?= esc_html( sprintf( _n( 'Deleted %d saved translation. It will be translated again on its next visit.', 'Deleted %d saved translations. They will be translated again on their next visit.', $matr_deleted, 'matr' ), $matr_deleted ) ); ?></p>
+		</div>
+	<?php endif; ?>
+
+	<?php if ( ! $matr_cache_writable ) : ?>
+		<div class="notice notice-warning inline">
+			<p><strong>Translations can't be saved.</strong> WordPress can't write to <code><?= esc_html( $matr_writable_dir ); ?></code>. New translations are kept in temporary storage for up to a week, and aren't listed here. After that they're translated, and billed, again. Make the folder writable, or set <code>MATR_TRANSLATION_PATH</code> to one that is (see the Developer Guide).</p>
 		</div>
 	<?php endif; ?>
 

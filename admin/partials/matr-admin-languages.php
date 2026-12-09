@@ -93,7 +93,7 @@ if (empty($matr_language_primary)) {
 						$attr = ' selected';
 					}
 				?>
-				<option value="<?= $langCode ?>"<?= $attr; ?>><?= $lang[0]; ?></option>
+				<option value="<?= esc_attr( $langCode ) ?>"<?= $attr; ?>><?= esc_html( $lang[0] ); ?></option>
 				<?php  endforeach; ?>
 			</select>
 		</div>
@@ -140,13 +140,13 @@ if (empty($matr_language_primary)) {
 					}
 				?>
 
-				<tr id="matr-tr-lang-<?= $langCode ?>">
+				<tr id="matr-tr-lang-<?= esc_attr( $langCode ) ?>">
 					<th scope="row" class="check-column">
-						<input id="matr-cb-lang-<?= $i ?>" <?= $is_disabled ?> class="matr-cb-lang" type="checkbox" name="post[]" value="<?= $langCode ?>">
-						<label for="cb-select-<?= $i ?>"><span class="screen-reader-text">Enable <?= $lang[0]; ?></span></label>
+						<input id="matr-cb-lang-<?= $i ?>" <?= $is_disabled ?> class="matr-cb-lang" type="checkbox" name="post[]" value="<?= esc_attr( $langCode ) ?>">
+						<label for="matr-cb-lang-<?= $i ?>"><span class="screen-reader-text">Enable <?= esc_html( $lang[0] ); ?></span></label>
 					</th>
-					<td><?= $lang[0]; ?></td>
-					<td><?= $langLabel; ?></td>
+					<td><?= esc_html( $lang[0] ); ?></td>
+					<td><?= esc_html( $langLabel ); ?></td>
 					<td class="matr-lang-path"><?php if ( $langUrl && in_array( $langCode, $matr_live_languages, true ) ) : ?><a href="<?= esc_url( $langUrl ); ?>" target="_blank" rel="noopener"><?= esc_html( $langPath ); ?></a><?php else : ?><?= esc_html( $langPath ); ?><?php endif; ?></td>
 					<td class="matr-lang-text"><?= in_array( $langCode, $matr_own_text_languages, true ) ? 'Own text' : '<span class="description">Generic (English)</span>'; ?></td>
 					<td class="matr-lang-menu">

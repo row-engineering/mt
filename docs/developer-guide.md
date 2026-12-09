@@ -42,6 +42,7 @@ Translations are saved as JSON at `MATR_TRANSLATION_PATH/{language}/{year}/{post
 ```
 
 - Only successful translations are saved. Reading a translation never creates folders.
+- Saving adds an empty `index.html` to the translation folder and to each language and year folder, so servers with directory listing turned on don't list the files. The files themselves can still be opened by anyone who knows the URL. To block that, add a deny rule for the folder to your server configuration, or set `MATR_TRANSLATION_PATH` to a folder outside the web root.
 - If the file can't be written (for example, a read-only `wp-content`), the translation is kept in a transient for a week instead, so visits don't trigger a new, billed translation each time. The Cache page shows a warning, and those translations aren't listed there.
 - Saved translations are cleared by `post_updated` when the title, content, excerpt, slug, date, status or password changes (`matr_should_invalidate`). Both the old and new slug and date locations are cleared. `before_delete_post` clears them too.
 - Clearing scans every language folder, so translations into since-disabled languages go as well.

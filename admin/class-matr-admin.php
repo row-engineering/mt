@@ -727,9 +727,10 @@ class Matr_Admin {
 			wp_delete_file( $path );
 			if ( ! file_exists( $path ) ) {
 				$deleted++;
-				// Tidy up the year and language folders once empty
+				// Tidy up the year and language folders once empty, apart from their index.html
 				foreach ( array( dirname( $path ), dirname( $path, 2 ) ) as $dir ) {
-					if ( $dir !== $root && strpos( $dir, $root . DIRECTORY_SEPARATOR ) === 0 && count( (array) scandir( $dir ) ) === 2 ) {
+					if ( $dir !== $root && strpos( $dir, $root . DIRECTORY_SEPARATOR ) === 0 && ! array_diff( (array) scandir( $dir ), array( '.', '..', 'index.html' ) ) ) {
+						wp_delete_file( $dir . '/index.html' );
 						rmdir( $dir );
 					}
 				}

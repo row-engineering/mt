@@ -44,7 +44,8 @@ if ( is_multisite() ) {
 
 /*
 	Saved translation files. MATR_TRANSLATION_PATH may be set in wp-config.php to any folder, so
-	only the plugin's own files are deleted ({language}/{year}/*.json), then folders once empty.
+	only the plugin's own files are deleted ({language}/{year}/*.json, and the empty index.html
+	in each of those folders), then folders once empty.
 	Nothing else in the folder is touched.
 */
 $matr_root = defined( 'MATR_TRANSLATION_PATH' ) ? MATR_TRANSLATION_PATH : WP_CONTENT_DIR . '/translation';
@@ -54,6 +55,12 @@ if ( $matr_root && is_dir( $matr_root ) ) {
 		$matr_path = realpath( $matr_file );
 		if ( $matr_path && strpos( $matr_path, $matr_root . DIRECTORY_SEPARATOR ) === 0 && is_file( $matr_path ) ) {
 			wp_delete_file( $matr_path );
+		}
+	}
+	foreach ( array_merge( array( $matr_root ), (array) glob( $matr_root . '/*', GLOB_ONLYDIR ), (array) glob( $matr_root . '/*/*', GLOB_ONLYDIR ) ) as $matr_dir ) {
+		$matr_index = $matr_dir . '/index.html';
+		if ( is_file( $matr_index ) && filesize( $matr_index ) === 0 ) {
+			wp_delete_file( $matr_index );
 		}
 	}
 	foreach ( (array) glob( $matr_root . '/*/*', GLOB_ONLYDIR ) as $matr_dir ) {

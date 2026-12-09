@@ -1317,6 +1317,7 @@ class Matr_Public {
 
 		$path = $this->get_path_translation_cache( $post, $lang_code );
 		if ( wp_mkdir_p( $path ) && wp_is_writable( $path ) ) {
+			$this->add_index_files( $path );
 
 		//	TODO: Site env and developer mode
 			$json = json_encode( $data, JSON_PRETTY_PRINT );
@@ -1334,6 +1335,22 @@ class Matr_Public {
 		*/
 		set_transient( $this->get_transient_cache_key( $post->ID, $lang_code ), $data, WEEK_IN_SECONDS );
 		return false;
+	}
+
+	/*
+		An empty index.html in the translation folder and each language and year folder, so
+		servers with directory listing enabled don't list the saved translations.
+	*/
+	private function add_index_files( $path ) {
+		$root = rtrim( MATR_TRANSLATION_PATH, '/' );
+		for ( $dir = rtrim( $path, '/' ); strpos( $dir, $root ) === 0; $dir = dirname( $dir ) ) {
+			if ( ! file_exists( $dir . '/index.html' ) ) {
+				file_put_contents( $dir . '/index.html', '' );
+			}
+			if ( $dir === $root ) {
+				break;
+			}
+		}
 	}
 
 	private function get_path_translation_cache( $post, $lang_code ) {
