@@ -47,4 +47,4 @@ MT grew out of the machine translation features in Orbis, [Rest of World](https:
 
 ## License
 
-GPL. See [LICENSE](LICENSE).
+GPL-2.0-or-later, the same license as WordPress. See [LICENSE](LICENSE).

@@ -222,15 +222,12 @@ if (empty($matr_language_primary)) {
 		},
 
 		manageAvailableSourceLanguages: function(){
-			console.log('manageAvailableSourceLanguages')
 			let enabledLanguages= document.getElementById('matr_enabled_languages').value
 			if (enabledLanguages.length > 0) {
 				enabledLanguages = enabledLanguages.split(',')
 			} else {
 				enabledLanguages = []
 			}
-
-			console.log('enabledLanguages', enabledLanguages)
 
 			let primaryLangEls = document.querySelectorAll('#action-select-primary-language option')
 			primaryLangEls = [...primaryLangEls]
