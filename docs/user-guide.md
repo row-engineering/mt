@@ -136,7 +136,6 @@ By default the plugin has its own **Translations** item in the admin sidebar. To
 | Settings | Menu position | Where the menu goes: Above the content, After the first or second paragraph, or Manual. |
 | Settings | Allow Schema updates | Marks translations in structured data (themes that support it). |
 | Settings | About translations page | The "Learn more" link in disclaimers. |
-| Settings | Disclaimer Position, Include pages in Sitemap | Not used yet. |
 | Settings | Admin menu | Moves the plugin under Settings. |
 | Languages | Source language | The language your posts are written in. |
 | Languages | Languages | The languages to translate into (enabled). |

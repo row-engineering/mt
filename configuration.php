@@ -21,7 +21,7 @@ if ( !defined( 'MATR_TRANSLATION_PATH' ) ) {
 	_LINK_ABOUT_text_LINK_END_ to the "About translations page" setting (dropped if unset).
 
 	Rewording to remove references to English (pt, ga, de, fr, zh) and the en entry
-	need native-speaker review before release.
+	ideally need native-speaker review before release.
 */
 if ( !defined( 'MATR_LANGUAGES' ) ) {
 

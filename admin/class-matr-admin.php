@@ -342,6 +342,9 @@ class Matr_Admin {
 					'default' => array('above')
 				),
 	
+				/*
+					Not implemented yet: https://github.com/row-engineering/mt/issues/2
+
 				array(
 					'uid'     => 'matr_disclaimer_position',
 					'label'   => 'Disclaimer Position',
@@ -350,6 +353,7 @@ class Matr_Admin {
 					'options' => array( 'above' => 'Above', 'inline'  => 'Inline' ),
 					'default' => array('above')
 				),
+				*/
 	
 				array(
 					'uid'     => 'matr_enable_schema',
@@ -369,6 +373,9 @@ class Matr_Admin {
 					'supplimental' => 'Linked as "Learn more" from the disclaimer. Leave empty to omit  link.',
 				),
 
+				/*
+					Not implemented yet: https://github.com/row-engineering/mt/issues/3
+
 				array(
 					'uid' => 'matr_enable_sitemap',
 					'label' => 'Include pages in Sitemap',
@@ -377,6 +384,7 @@ class Matr_Admin {
 					'options' => array( 'top' => 'Yes', 'no'  => 'No' ),
 					'default' => array('no')
 				),
+				*/
 
 			/*	Section: Admin */
 
