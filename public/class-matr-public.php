@@ -844,7 +844,7 @@ class Matr_Public {
 		if (isset($this->language['text'])) {
 			$prefix = $this->language['text']['translated'];
 		}
-		return  "[$prefix] {$this->translation['title']}";
+		return wp_strip_all_tags( "[$prefix] {$this->translation['title']}" );
 	}
 
 	/*
@@ -870,8 +870,12 @@ class Matr_Public {
 
 	private function is_allowed( $post, $language ) {
 
-		// Never translate drafts, private, scheduled or password-protected posts. Not filterable.
-		if (get_post_status( $post ) !== 'publish' || !empty($post->post_password)) {
+		/*
+			Posts only: other post types share the endpoint (EP_PERMALINK), but saved translations
+			are keyed by slug and cleared for posts only. Never translate drafts, private, scheduled
+			or password-protected posts. Not filterable.
+		*/
+		if ($post->post_type !== 'post' || get_post_status( $post ) !== 'publish' || !empty($post->post_password)) {
 			return false;
 		}
 
@@ -1312,16 +1316,23 @@ class Matr_Public {
 	private function save_to_translation_cache( $post, $data, $lang_code ) {
 
 		$path = $this->get_path_translation_cache( $post, $lang_code );
-		if ( wp_mkdir_p( $path ) ) {
+		if ( wp_mkdir_p( $path ) && wp_is_writable( $path ) ) {
 
 		//	TODO: Site env and developer mode
 			$json = json_encode( $data, JSON_PRETTY_PRINT );
 			//$json = json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_NUMERIC_CHECK );
 
 			$filename = $this->get_filename_translation_cache( $path, $post );
-			file_put_contents($filename, $json);
-			return true;
+			if ( $json !== false && file_put_contents( $filename, $json ) !== false ) {
+				return true;
+			}
 		}
+
+		/*
+			The file couldn't be written (e.g. a read-only wp-content). Keep the translation in a
+			transient instead, so following visits don't pay for it again. The Cache page warns.
+		*/
+		set_transient( $this->get_transient_cache_key( $post->ID, $lang_code ), $data, WEEK_IN_SECONDS );
 		return false;
 	}
 
@@ -1374,10 +1385,14 @@ class Matr_Public {
 		if (empty($post->post_name)) {
 			return;
 		}
-		// Every language folder, so translations into fallback or since-disabled languages are cleared too
+		/*
+			Every language folder, so translations into fallback or since-disabled languages are
+			cleared too, plus the enabled languages, whose translation may only be in a transient.
+		*/
 		$folders = glob( MATR_TRANSLATION_PATH . '/*', GLOB_ONLYDIR );
-		foreach ((is_array( $folders ) ? $folders : array()) as $folder) {
-			$lang_code = basename( $folder );
+		$codes   = array_map( 'basename', is_array( $folders ) ? $folders : array() );
+		$codes   = array_unique( array_merge( $codes, array_map( 'strval', array_keys( $this->get_enabled_languages() ) ) ) );
+		foreach ($codes as $lang_code) {
 			$filename = $this->get_filename_translation_cache( $this->get_path_translation_cache( $post, $lang_code ), $post );
 			if (file_exists( $filename )) {
 				wp_delete_file( $filename );
